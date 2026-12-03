@@ -3,7 +3,8 @@ docs_dir: content
 site_dir: build
 extra_css:
 - bundlewrap.css
-repo_url: "https://github.com/bundlewrap/bundlewrap"
+repo_url: "https://github.com/bundlewrap/bundlewrap/"
+edit_uri: "edit/main/docs/content/"
 remote_name: github
 copyright: "BundleWrap is published under the <a href='https://github.com/bundlewrap/bundlewrap/blob/main/LICENSE'>GPL license</a>.</p>"
 nav:
