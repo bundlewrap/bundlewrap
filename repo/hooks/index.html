@@ -329,7 +329,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="https://github.com/bundlewrap/bundlewrap/edit/master/docs/repo/hooks.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
+                                <a href="https://github.com/bundlewrap/bundlewrap/edit/main/docs/content/repo/hooks.md" class="nav-link"><i class="fa-brands fa-github"></i> Edit on GitHub</a>
                             </li>
                     </ul>
                 </div>
@@ -496,6 +496,22 @@ raise SkipNode(&quot;reason goes here&quot;)
 <p><code>stdout</code> The captured stdout stream of the remote command.</p>
 <p><code>stderr</code> The captured stderr stream of the remote command.</p>
 <hr />
+<p><strong><code>node_verify_start(repo, node, **kwargs)</code></strong></p>
+<p>Called each time a <code>bw verify</code> command reaches a new node.</p>
+<p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
+<p><code>node</code> The current node (instance of <code>bundlewrap.node.Node</code>).</p>
+<p>To skip a node:</p>
+<pre><code>from bundlewrap.exceptions import SkipNode
+raise SkipNode(&quot;reason goes here&quot;)
+</code></pre>
+<hr />
+<p><strong><code>node_verify_end(repo, node, duration=None, result=None, **kwargs)</code></strong></p>
+<p>Called each time a <code>bw verify</code> command finishes processing a node.</p>
+<p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
+<p><code>node</code> The current node (instance of <code>bundlewrap.node.Node</code>).</p>
+<p><code>duration</code> How long the verify took (timedelta).</p>
+<p><code>result</code> An instance of <code>bundlewrap.node.VerifyResult</code>.</p>
+<hr />
 <p><strong><code>repo_init(repo, version_string, version_tuple, **kwargs)</code></strong></p>
 <p>Called once after the bundlewrap repo has been initialized.</p>
 <p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
@@ -534,13 +550,30 @@ raise FaultUnavailable(&quot;reason goes here&quot;)
 <p><strong><code>test_node(repo, node, **kwargs)</code></strong></p>
 <p>Called during <code>bw test</code> for each node.</p>
 <p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
-<p><code>node</code> The current node (instance of <code>bundlewrap.node.Node</code>).</p></div>
+<p><code>node</code> The current node (instance of <code>bundlewrap.node.Node</code>).</p>
+<hr />
+<p><strong><code>verify_start(repo, target, nodes, **kwargs)</code></strong></p>
+<p>Called when you start a <code>bw verify</code> command.</p>
+<p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
+<p><code>target</code> The group or node name you gave on the command line.</p>
+<p><code>nodes</code> A list of node objects affected (list of <code>bundlewrap.node.Node</code> instances).</p>
+<p>To abort the entire verify operation:</p>
+<pre><code>from bundlewrap.exceptions import GracefulVerifyException
+raise GracefulVerifyException(&quot;reason goes here&quot;)
+</code></pre>
+<hr />
+<p><strong><code>verify_end(repo, target, nodes, duration=None, **kwargs)</code></strong></p>
+<p>Called when a <code>bw verify</code> command completes.</p>
+<p><code>repo</code> The current repository (instance of <code>bundlewrap.repo.Repository</code>).</p>
+<p><code>target</code> The group or node name you gave on the command line.</p>
+<p><code>nodes</code> A list of node objects affected (list of <code>bundlewrap.node.Node</code> instances).</p>
+<p><code>duration</code> How long the verify took (timedelta).</p></div>
             </div>
         </div>
 
         <footer class="col-md-12">
             <hr>
-                <p>BundleWrap is published under the <a href='https://github.com/bundlewrap/bundlewrap/blob/master/LICENSE'>GPL license</a>.</p></p>
+                <p>BundleWrap is published under the <a href='https://github.com/bundlewrap/bundlewrap/blob/main/LICENSE'>GPL license</a>.</p></p>
             <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
         </footer>
         <script src="../../js/bootstrap.bundle.min.js"></script>
