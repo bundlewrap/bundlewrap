@@ -1,3 +1,13 @@
+# 5.3.0
+
+2026-12-09
+
+* added `bw metadata --toml`: This outputs metadata in TOML format instead of JSON. Colourized output is not available in TOML.
+* new hooks `verify_start` and `verify_end`: Run at the start and end of a `bw verify` run. May raise `GracefulVerifyException` to abort the verify run, or `SkipNode` to skip a node.
+* added a mechanism to lazy-load secret keys on first use. This will increase startup times for users that use `key_command`.
+* fixed a bug where `routeros` items could not be applied if keys where missing from the api response
+* docs: fixed "edit on GitHub" button and wrong branch name in copyright notice
+
 # 5.2.0
 
 2026-10-07
