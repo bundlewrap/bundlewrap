@@ -11,6 +11,7 @@ except ImportError:  # Python 3.8
 from hashlib import md5
 from os import getenv, getpid, makedirs, mkdir, rmdir
 from os.path import basename, dirname, exists, isfile, join, normpath
+from pathlib import Path
 from shlex import quote
 from shutil import rmtree
 from subprocess import check_output, CalledProcessError, STDOUT
@@ -271,6 +272,19 @@ class File(Item):
         'test_with': None,
     }
     ITEM_TYPE_NAME = "file"
+
+    def __init__(
+        self,
+        bundle,
+        name,
+        attributes,
+        skip_validation=False,
+        skip_name_validation=False,
+    ):
+        if isinstance(name, Path):
+            name = str(name)
+
+        super().__init__(bundle, name, attributes, skip_validation, skip_name_validation)
 
     def __repr__(self):
         return "<File path:{} content_type:{} owner:{} group:{} mode:{} delete:{}>".format(
