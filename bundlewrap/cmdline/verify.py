@@ -169,13 +169,19 @@ def stats(results):
         'unknown': 0,
         'health': 0,
     }
+    nodes_with_items = 0
+
     for result in results:
         totals['items'] += result.total
+
+        if result.total:
+            nodes_with_items += 1
+
         for metric in ('correct', 'bad', 'unknown', 'health'):
             totals[metric] += getattr(result, metric)
 
     try:
-        totals['health'] = totals['health'] / len(results)
+        totals['health'] = totals['health'] / nodes_with_items
     except ZeroDivisionError:
         totals['health'] = 0
 
